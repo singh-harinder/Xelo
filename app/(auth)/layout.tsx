@@ -1,10 +1,21 @@
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
-export default function AuthLayout({
+export default async function AuthLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (session) {
+    redirect("/dashboard");
+  }
+
   return (
     <div className="flex min-h-dvh flex-col bg-[linear-gradient(to_bottom_right,#FAF8FF,#F4F3FA,#E8DFF2)] px-4 py-4 text-[#1A1B20] antialiased sm:px-6 sm:py-8 lg:px-12">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
