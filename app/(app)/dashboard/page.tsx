@@ -12,11 +12,20 @@ export default async function DashboardPage() {
     redirect("/signin");
   }
 
+  const data = await auth.api.listOrganizations({
+    headers: await headers(),
+  });
+
   return (
     <>
       <div>
         Welcome {session.user.name}
         <SignOutButton />
+      </div>
+      <div>
+        <h1>
+          Your organizations are: {data.map((org) => org.name).join(", ")}
+        </h1>
       </div>
     </>
   );
