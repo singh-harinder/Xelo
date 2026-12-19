@@ -32,8 +32,6 @@ function toSlug(value: string) {
 }
 
 export default function CreateOrganizationPage() {
-  const [status, setStatus] = React.useState<string | null>(null);
-
   const router = useRouter();
 
   // Once the person types their own slug, stop auto-filling it from the name.
@@ -132,12 +130,12 @@ export default function CreateOrganizationPage() {
                   <FieldError errors={[errors.slug]} />
                 </Field>
 
-                {status && (
+                {errors.root?.serverError && (
                   <p
-                    role="status"
-                    className="break-words rounded-lg bg-secondary px-4 py-2 text-xs font-medium text-secondary-foreground"
+                    role="alert"
+                    className="break-words rounded-lg bg-destructive/10 px-4 py-2 text-xs font-medium text-destructive"
                   >
-                    {status}
+                    {errors.root.serverError.message}
                   </p>
                 )}
 

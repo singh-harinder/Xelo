@@ -12,4 +12,11 @@ export const auth = betterAuth({
     enabled: true,
   },
   plugins: [organization(), nextCookies()],
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {},
+      },
+    },
+  },
 });

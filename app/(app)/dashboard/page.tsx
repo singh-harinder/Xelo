@@ -16,6 +16,10 @@ export default async function DashboardPage() {
     headers: await headers(),
   });
 
+  if (data.length === 0) {
+    redirect("/create-organization");
+  }
+
   return (
     <>
       <div>
