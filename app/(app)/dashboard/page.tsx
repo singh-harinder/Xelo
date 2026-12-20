@@ -16,6 +16,10 @@ export default async function DashboardPage() {
     headers: await headers(),
   });
 
+  if (data.length === 0) {
+    redirect("/create-organization");
+  }
+
   return (
     <>
       <div>
@@ -25,6 +29,11 @@ export default async function DashboardPage() {
       <div>
         <h1>
           Your organizations are: {data.map((org) => org.name).join(", ")}
+        </h1>
+        <h1>
+          Current Active organization is:{" "}
+          {data.find((org) => org.id === session.session.activeOrganizationId)
+            ?.name ?? "None"}
         </h1>
       </div>
     </>

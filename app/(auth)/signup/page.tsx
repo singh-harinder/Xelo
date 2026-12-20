@@ -62,7 +62,7 @@ export default function SignUpPage() {
       return;
     }
 
-    router.push("/dashboard");
+    router.push("/create-organization");
   }
 
   return (
@@ -144,10 +144,16 @@ export default function SignUpPage() {
               </div>
               <FieldDescription>{passwordHint(password)}</FieldDescription>
               <FieldError errors={[errors.password]} />
-              {errors.root?.serverError && (
-                <FieldError>{errors.root.serverError.message}</FieldError>
-              )}
             </Field>
+
+            {errors.root?.serverError && (
+              <p
+                role="alert"
+                className="break-words rounded-lg bg-destructive/10 px-4 py-2 text-xs font-medium text-destructive"
+              >
+                {errors.root.serverError.message}
+              </p>
+            )}
 
             <Button
               type="submit"

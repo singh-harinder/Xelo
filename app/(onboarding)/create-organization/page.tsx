@@ -28,12 +28,11 @@ function toSlug(value: string) {
     .trim()
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export default function CreateOrganizationPage() {
-  const [status, setStatus] = React.useState<string | null>(null);
-
   const router = useRouter();
 
   // Once the person types their own slug, stop auto-filling it from the name.
@@ -55,6 +54,7 @@ export default function CreateOrganizationPage() {
     const { error } = await authClient.organization.create({
       name: values.name,
       slug: values.slug,
+      keepCurrentActiveOrganization: false,
     });
 
     if (error) {
@@ -71,10 +71,10 @@ export default function CreateOrganizationPage() {
   return (
     <div className="flex min-h-dvh flex-col justify-center bg-background px-4 py-4 text-foreground sm:px-6 sm:py-8 lg:px-12">
       <main className="flex flex-1 items-center justify-center py-6 sm:py-8">
-        <section className="w-full min-w-0 max-w-[420px]">
+        <section className="w-full min-w-0 max-w-105">
           <article className="flex flex-col gap-4 rounded-xl border border-border/60 bg-card p-6 text-card-foreground shadow-xl shadow-primary/10 sm:gap-6 sm:p-8">
             <header className="flex flex-col gap-1">
-              <h1 className="text-balance break-words text-3xl font-heading tracking-tight">
+              <h1 className="text-balance wrap-break-word text-3xl font-heading tracking-tight">
                 Create an organization
               </h1>
               <p className="text-pretty text-sm text-muted-foreground">
@@ -132,12 +132,12 @@ export default function CreateOrganizationPage() {
                   <FieldError errors={[errors.slug]} />
                 </Field>
 
-                {status && (
+                {errors.root?.serverError && (
                   <p
-                    role="status"
-                    className="break-words rounded-lg bg-secondary px-4 py-2 text-xs font-medium text-secondary-foreground"
+                    role="alert"
+                    className="wrap-break-word rounded-lg bg-destructive/10 px-4 py-2 text-xs font-medium text-destructive"
                   >
-                    {status}
+                    {errors.root.serverError.message}
                   </p>
                 )}
 
@@ -147,7 +147,7 @@ export default function CreateOrganizationPage() {
                   className="h-11 w-full gap-2 rounded-full"
                 >
                   Create organization
-                  <ArrowRight className="size-[18px]" />
+                  <ArrowRight className="size-4.5" />
                 </Button>
               </FieldGroup>
             </form>
