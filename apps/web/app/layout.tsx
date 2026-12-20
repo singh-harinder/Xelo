@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Commissioner, Outfit } from "next/font/google";
+import { Commissioner, Outfit } from "next/font/google";
 import "./globals.css";
 
 const commissioner = Commissioner({

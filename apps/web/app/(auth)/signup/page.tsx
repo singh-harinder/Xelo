@@ -66,10 +66,10 @@ export default function SignUpPage() {
   }
 
   return (
-    <section className="w-full min-w-0 max-w-[420px]">
+    <section className="w-full min-w-0 max-w-105">
       <article className="flex flex-col gap-4 rounded-xl border border-border/60 bg-card p-6 text-card-foreground shadow-xl shadow-primary/10 sm:gap-6 sm:p-8">
         <header className="flex flex-col gap-1">
-          <h1 className="text-balance break-words font-heading text-[30px] font-semibold leading-9 tracking-[-0.25px] sm:text-[32px] sm:leading-10">
+          <h1 className="text-balance wrap-break-word font-heading text-[30px] font-semibold leading-9 tracking-[-0.25px] sm:text-[32px] sm:leading-10">
             Customized AI support for your business
           </h1>
           <p className="text-pretty text-sm text-muted-foreground">
@@ -136,9 +136,9 @@ export default function SignUpPage() {
                   onClick={() => setShowPassword((s) => !s)}
                 >
                   {showPassword ? (
-                    <EyeOff className="size-[18px]" />
+                    <EyeOff className="size-4.5" />
                   ) : (
-                    <Eye className="size-[18px]" />
+                    <Eye className="size-4.5" />
                   )}
                 </Button>
               </div>
@@ -149,7 +149,7 @@ export default function SignUpPage() {
             {errors.root?.serverError && (
               <p
                 role="alert"
-                className="break-words rounded-lg bg-destructive/10 px-4 py-2 text-xs font-medium text-destructive"
+                className="wrap-break-word rounded-lg bg-destructive/10 px-4 py-2 text-xs font-medium text-destructive"
               >
                 {errors.root.serverError.message}
               </p>
@@ -161,7 +161,7 @@ export default function SignUpPage() {
               className="min-h-11 w-full gap-2 rounded-lg bg-linear-to-r from-primary via-brand-mid to-brand-end px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-95"
             >
               {isSubmitting ? "Creating account..." : "Create my account"}
-              <ArrowRight className="size-[18px]" />
+              <ArrowRight className="size-4.5" />
             </Button>
           </FieldGroup>
         </form>

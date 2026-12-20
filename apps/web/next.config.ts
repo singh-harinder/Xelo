@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  transpilePackages: ["@xelo/db"],
   output: "standalone",
   turbopack: {
     rules: {
