@@ -15,7 +15,31 @@ export const auth = betterAuth({
   databaseHooks: {
     session: {
       create: {
-        before: async (session) => {},
+        before: async (session) => {
+          if (session.activeOrganizationId) {
+            return {
+              data: session,
+            };
+          }
+
+          const activeOrganization = await prisma.member.findFirst({
+            where: {
+              userId: session.userId,
+            },
+            orderBy: {
+              createdAt: "desc",
+            },
+            select: {
+              organizationId: true,
+            },
+          });
+          return {
+            data: {
+              ...session,
+              activeOrganizationId: activeOrganization?.organizationId ?? null,
+            },
+          };
+        },
       },
     },
   },

@@ -28,7 +28,8 @@ function toSlug(value: string) {
     .trim()
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export default function CreateOrganizationPage() {
@@ -53,6 +54,7 @@ export default function CreateOrganizationPage() {
     const { error } = await authClient.organization.create({
       name: values.name,
       slug: values.slug,
+      keepCurrentActiveOrganization: false,
     });
 
     if (error) {
@@ -69,10 +71,10 @@ export default function CreateOrganizationPage() {
   return (
     <div className="flex min-h-dvh flex-col justify-center bg-background px-4 py-4 text-foreground sm:px-6 sm:py-8 lg:px-12">
       <main className="flex flex-1 items-center justify-center py-6 sm:py-8">
-        <section className="w-full min-w-0 max-w-[420px]">
+        <section className="w-full min-w-0 max-w-105">
           <article className="flex flex-col gap-4 rounded-xl border border-border/60 bg-card p-6 text-card-foreground shadow-xl shadow-primary/10 sm:gap-6 sm:p-8">
             <header className="flex flex-col gap-1">
-              <h1 className="text-balance break-words text-3xl font-heading tracking-tight">
+              <h1 className="text-balance wrap-break-word text-3xl font-heading tracking-tight">
                 Create an organization
               </h1>
               <p className="text-pretty text-sm text-muted-foreground">
@@ -133,7 +135,7 @@ export default function CreateOrganizationPage() {
                 {errors.root?.serverError && (
                   <p
                     role="alert"
-                    className="break-words rounded-lg bg-destructive/10 px-4 py-2 text-xs font-medium text-destructive"
+                    className="wrap-break-word rounded-lg bg-destructive/10 px-4 py-2 text-xs font-medium text-destructive"
                   >
                     {errors.root.serverError.message}
                   </p>
@@ -145,7 +147,7 @@ export default function CreateOrganizationPage() {
                   className="h-11 w-full gap-2 rounded-full"
                 >
                   Create organization
-                  <ArrowRight className="size-[18px]" />
+                  <ArrowRight className="size-4.5" />
                 </Button>
               </FieldGroup>
             </form>

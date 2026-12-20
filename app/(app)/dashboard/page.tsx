@@ -30,6 +30,11 @@ export default async function DashboardPage() {
         <h1>
           Your organizations are: {data.map((org) => org.name).join(", ")}
         </h1>
+        <h1>
+          Current Active organization is:{" "}
+          {data.find((org) => org.id === session.session.activeOrganizationId)
+            ?.name ?? "None"}
+        </h1>
       </div>
     </>
   );
